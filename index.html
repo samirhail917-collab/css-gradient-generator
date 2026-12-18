@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CSS Gradient Generator</title>
+<style>body{font-family:system-ui,Arial,sans-serif;background:#111827;color:#f9fafb;margin:0;display:grid;place-items:center;min-height:100vh;padding:20px;box-sizing:border-box}main{max-width:640px;width:100%}h1{margin-top:0}#preview{height:240px;border-radius:20px;margin:20px 0;box-shadow:0 16px 40px rgba(0,0,0,.35)}.controls{display:grid;grid-template-columns:1fr 1fr;gap:16px}label{font-weight:650}input{width:100%;margin-top:8px}input[type=color]{height:52px;border:0;border-radius:10px;background:#1f2937;padding:4px;box-sizing:border-box}code{display:block;background:#030712;color:#a5f3fc;padding:16px;border-radius:12px;margin:18px 0;word-break:break-all}button{padding:12px 18px;border:0;border-radius:999px;background:#38bdf8;color:#082f49;font-weight:750;cursor:pointer;margin-right:8px}#random{background:#1f2937;color:#fff}#status{color:#86efac;min-height:1.4em}</style></head>
+<body><main>
+<h1>🎨 CSS Gradient Generator</h1><p>Pick two colours and an angle, preview the gradient, then copy the CSS.</p>
+<div id="preview" aria-label="Gradient preview"></div>
+<div class="controls">
+<label>First colour<input id="c1" type="color" value="#38bdf8"></label>
+<label>Second colour<input id="c2" type="color" value="#a78bfa"></label>
+<label style="grid-column:1/-1">Angle: <span id="angleLabel">135</span>°<input id="angle" type="range" min="0" max="360" value="135"></label>
+</div><code id="css"></code>
+<button id="copy" type="button">Copy CSS</button><button id="random" type="button">Random colours</button><p id="status" aria-live="polite"></p>
+</main><script>
+const $=id=>document.getElementById(id);
+function update(){const css='background: linear-gradient('+$('angle').value+'deg, '+$('c1').value+', '+$('c2').value+');';
+$('preview').style.background='linear-gradient('+$('angle').value+'deg,'+$('c1').value+','+$('c2').value+')';
+$('css').textContent=css;$('angleLabel').textContent=$('angle').value;$('status').textContent='';}
+['c1','c2','angle'].forEach(id=>$(id).addEventListener('input',update));
+$('random').addEventListener('click',()=>{const r=()=>'#'+Math.floor(Math.random()*16777215).toString(16).padStart(6,'0');$('c1').value=r();$('c2').value=r();update();});
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('css').textContent);$('status').textContent='CSS copied to clipboard.';}catch(e){$('status').textContent='Copy failed — select the code above manually.';}});
+update();
+</script></body></html>
